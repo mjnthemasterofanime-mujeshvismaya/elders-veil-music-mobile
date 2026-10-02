@@ -144,7 +144,7 @@ footer .sub{margin-bottom:6px;color:var(--gold);font-family:var(--serif)}
   .controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}.page-main{padding-top:28px}
 }
 @media(max-width:430px){
-  .grid{grid-template-columns:1fr}.hero-carousel{height:460px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.music-card{width:100%;justify-self:stretch}.music-card-info{padding:11px}.music-card-info h3{font-size:.9rem}.music-card-info .artist{font-size:.76rem}.music-card-play{min-height:38px;font-size:.78rem}.hero-carousel{height:460px}
   .hero-actions{flex-direction:column;align-items:stretch}.hero-btn{width:100%}
   .controls{grid-template-columns:1fr}.controls input{grid-column:auto}
 }

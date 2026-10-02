@@ -14,7 +14,7 @@
   const MAX_AUDIO = 30 * 1024 * 1024;
   const MAX_POSTER = 5 * 1024 * 1024;
 
-  window.EV_LOCAL_MODE = false;
+  window.EV_LOCAL_MODE = !!window.Capacitor?.isNativePlatform?.();
 
   const openDB = () => new Promise((resolve, reject) => {
     const req = indexedDB.open(DB_NAME, DB_VERSION);

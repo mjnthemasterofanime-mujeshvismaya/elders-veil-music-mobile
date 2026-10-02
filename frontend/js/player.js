@@ -84,6 +84,8 @@ const Player = (() => {
         }
     }
 
+    window.addEventListener("pagehide", saveState);
+
     function updateUI() {
         const track = currentTrack();
 
@@ -138,8 +140,9 @@ const Player = (() => {
                 const playButton = find("play");
 
                 if (playButton) {
-                    playButton.textContent =
-                        audio.paused ? "▶" : "⏸";
+                    playButton.innerHTML = audio.paused
+                        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
+                        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>';
 
                     playButton.setAttribute(
                         "aria-label",
@@ -193,8 +196,9 @@ const Player = (() => {
                     const muted =
                         audio.muted || audio.volume === 0;
 
-                    mute.textContent =
-                        muted ? "🔇" : "🔊";
+                    mute.innerHTML = muted
+                        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.6 3 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1-2.1-2.1 1.4-1.4 2.1 2.1 2.1-2.1 1.4 1.4z"/></svg>'
+                        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm12.5 3a3.5 3.5 0 0 0-2-3.16v6.31a3.5 3.5 0 0 0 2-3.15zm-2-7.75v2.06a6 6 0 0 1 0 11.38v2.06a8 8 0 0 0 0-15.5z"/></svg>';
 
                     mute.setAttribute(
                         "aria-label",
@@ -580,7 +584,7 @@ const Player = (() => {
                     data-role="play"
                     aria-label="Play"
                     title="Play"
-                >▶</button>
+                ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
 
                 <button
                     class="ic"
@@ -588,7 +592,7 @@ const Player = (() => {
                     data-role="next"
                     aria-label="Next"
                     title="Next"
-                >⏭</button>
+                ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l9-7zm10 0v14h2V5z"/></svg></button>
 
             </div>
 
@@ -622,7 +626,7 @@ const Player = (() => {
                 data-role="mute"
                 aria-label="Mute"
                 title="Mute"
-            >🔊</button>
+            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm12.5 3a3.5 3.5 0 0 0-2-3.16v6.31a3.5 3.5 0 0 0 2-3.15zm-2-7.75v2.06a6 6 0 0 1 0 11.38v2.06a8 8 0 0 0 0-15.5z"/></svg></button>
 
             <input
                 type="range"
