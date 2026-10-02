@@ -1,11 +1,23 @@
 const page=document.body.dataset.page||'';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+window.EV_API_BASE = 'https://elders-veil-music-mobile.onrender.com';
+
 async function api(url,opts={}){
   // Android standalone mode uses the on-device IndexedDB music store.
   if(window.EV_LOCAL_MODE && window.EVLocalStore) return window.EVLocalStore.handle(url,opts);
   let r,d=null;
-  try{r=await fetch(url,{credentials:'same-origin',...opts})}
+  const target = /^https?:\/\//i.test(url)
+  ? url
+  : window.EV_API_BASE + url;
+
+try{
+  r=await fetch(target,{
+    credentials:'include',
+    ...opts
+  })
+}
   catch{throw new Error('Something went wrong. Please try again.')}
   try{d=await r.json()}catch{}
   if(!r.ok)throw Object.assign(new Error(d?.error||'Something went wrong. Please try again.'),{status:r.status});

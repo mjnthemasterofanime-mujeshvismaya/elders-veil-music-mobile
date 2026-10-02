@@ -8,7 +8,13 @@ function send(method,url,form,onProgress){
     return window.EVLocalStore.handle(url,{method,body:form}).then(result=>{if(onProgress)onProgress(100);return result});
   }
   return new Promise((resolve,reject)=>{
-    const x=new XMLHttpRequest();x.open(method,url);x.withCredentials=true;
+    const target = /^https?:\/\//i.test(url)
+  ? url
+  : window.EV_API_BASE + url;
+
+const x=new XMLHttpRequest();
+x.open(method,target);
+    x.withCredentials=true;
     x.upload.onprogress=e=>{if(e.lengthComputable&&onProgress)onProgress(Math.round(e.loaded/e.total*100))};
     x.onload=()=>{let d={};try{d=JSON.parse(x.responseText)}catch{};x.status<300?resolve(d):reject(new Error(d.error||'Upload failed. Please check the file and try again.'))};
     x.onerror=()=>reject(new Error('Upload failed. Please check the file and try again.'));x.send(form)
