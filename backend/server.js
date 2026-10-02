@@ -1,4 +1,6 @@
-require('dotenv').config();
+require('dotenv').config({
+  path: require('path').resolve(__dirname, '.env')
+});
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
@@ -31,7 +33,9 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/music', require('./routes/music'));
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found.' }));
 
-app.use('/uploads', express.static(storage.ROOT));
+app.use('/api', (req, res) => res.status(404).json({ error: 'Not found.' }));
+
+app.use(express.static(path.join(__dirname, '..', 'frontend')));
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 // Log the real error on the server, send a safe message to the browser.

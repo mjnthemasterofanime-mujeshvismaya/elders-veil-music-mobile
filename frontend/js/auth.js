@@ -9,6 +9,16 @@ document.addEventListener('click',async e=>{
   location.href='/login.html';
 });
 const loginForm=document.getElementById('login-form');
+const passwordInput=document.getElementById('password');
+const passwordToggle=document.getElementById('passwordToggle');
+const passwordEye=document.getElementById('passwordEye');
+if(passwordInput&&passwordToggle)passwordToggle.addEventListener('click',()=>{
+  const show=passwordInput.type==='password';
+  passwordInput.type=show?'text':'password';
+  if(passwordEye)passwordEye.textContent=show?'🙈':'👁';
+  passwordToggle.setAttribute('aria-label',show?'Hide password':'Show password');
+  passwordToggle.setAttribute('title',show?'Hide password':'Show password');
+});
 if(loginForm)loginForm.addEventListener('submit',async e=>{
   e.preventDefault();
   const msg=$('#msg',loginForm),btn=$('button[type="submit"]',loginForm);
