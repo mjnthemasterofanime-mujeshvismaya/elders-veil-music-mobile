@@ -22,7 +22,10 @@ app.use(helmet({
     fontSrc: ['https://fonts.gstatic.com'],
     imgSrc: ["'self'", 'data:', 'https:'],
     mediaSrc: ["'self'", 'https:'],
-    connectSrc: ["'self'"]
+    connectSrc: [
+  "'self'",
+  "https://elders-veil-music-mobile.onrender.com"
+]
   } }
 }));
 if (process.env.CORS_ORIGIN) app.use(cors({ origin: process.env.CORS_ORIGIN, credentials: true }));
