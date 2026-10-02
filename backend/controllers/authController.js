@@ -3,9 +3,9 @@ const jwt = require('jsonwebtoken');
 const db = require('../config/database');
 
 const cookieOpts = () => ({
-  httpOnly: true,                                   // JavaScript cannot read the cookie
-  sameSite: 'strict',                               // blocks cross-site requests (CSRF)
-  secure: process.env.NODE_ENV === 'production',    // HTTPS only in production
+  httpOnly: true,
+  sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+  secure: process.env.NODE_ENV === 'production',
   maxAge: 8 * 60 * 60 * 1000
 });
 
@@ -25,5 +25,8 @@ exports.login = async (req, res, next) => {
   } catch (e) { next(e); }
 };
 
-exports.logout = (req, res) => { res.clearCookie('token'); res.json({ ok: true }); };
+exports.logout = (req, res) => {
+  res.clearCookie('token', cookieOpts());
+  res.json({ ok: true });
+};
 exports.me = (req, res) => res.json({ id: req.user.id, name: req.user.name, role: req.user.role });
