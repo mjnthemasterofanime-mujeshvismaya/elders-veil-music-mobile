@@ -1,0 +1,9 @@
+{
+  "appId": "com.eldersveil.music",
+  "appName": "Elder'sVeil Music",
+  "webDir": "frontend",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#080809"
+  }
+}

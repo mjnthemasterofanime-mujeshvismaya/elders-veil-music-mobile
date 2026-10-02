@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music Library – Elder'sVeil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/player.css">
+</head>
+<body data-page="library">
+<main class="wrap page-main">
+<section class="library-section">
+  <div class="page-heading">
+    <p class="section-kicker">THE ARCHIVE</p>
+    <h1>Music Library</h1>
+    <p>Explore original themes, soundscapes and stories from the Elder'sVeil universe.</p>
+  </div>
+  <div class="controls" id="search">
+    <label class="sr" for="q">Search</label>
+    <input id="q" type="search" placeholder="Search title, artist, album or genre" autocomplete="off">
+    <label class="sr" for="genre">Genre</label>
+    <select id="genre"><option value="">All genres</option></select>
+    <label class="sr" for="album">Album</label>
+    <select id="album"><option value="">All albums</option></select>
+    <label class="sr" for="sort">Sort</label>
+    <select id="sort"><option value="newest">Newest</option><option value="alpha">A–Z</option></select>
+  </div>
+  <div id="grid" class="grid" aria-live="polite"><p class="loading">Loading music…</p></div>
+</section>
+</main>
+<script src="/js/local-store.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/player.js"></script>
+<script src="/js/music.js"></script>
+</body>
+</html>

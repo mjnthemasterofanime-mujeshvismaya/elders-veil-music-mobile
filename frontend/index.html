@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080809">
+<title>Elder'sVeil Music</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/player.css">
+</head>
+<body data-page="home">
+<main>
+<section class="hero-carousel" aria-label="Elder'sVeil featured music">
+  <div class="hero-track"></div>
+  <button class="hero-arrow hero-prev" type="button" data-hero-prev aria-label="Previous poster">‹</button>
+  <button class="hero-arrow hero-next" type="button" data-hero-next aria-label="Next poster">›</button>
+  <div class="hero-dots" aria-label="Poster navigation"></div>
+</section>
+
+<div class="wrap home-content">
+  <section id="featured-section" class="music-section">
+    <div class="section-head">
+      <div><p class="section-kicker">FROM THE VAULT</p><h2>Featured Music</h2></div>
+      <a class="section-link" href="/music.html">View all →</a>
+    </div>
+    <div id="featured" class="grid"><p class="loading" role="status">Loading music…</p></div>
+  </section>
+
+  <section id="recent-section" class="music-section">
+    <div class="section-head">
+      <div><p class="section-kicker">NEW ECHOES</p><h2>Recently Added</h2></div>
+      <a class="section-link" href="/music.html">Music library →</a>
+    </div>
+    <div id="recent" class="grid"><p class="loading" role="status">Loading music…</p></div>
+  </section>
+</div>
+</main>
+<script src="/js/local-store.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/player.js"></script>
+<script src="/js/music.js"></script>
+<script src="/js/hero-carousel.js"></script>
+</body>
+</html>

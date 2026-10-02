@@ -1,0 +1,13 @@
+node_modules
+.env
+uploads/music/*
+uploads/posters/*
+!uploads/**/.gitkeep
+
+# Android / Capacitor
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/
+node_modules/
+.env
