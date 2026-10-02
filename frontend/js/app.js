@@ -2,7 +2,7 @@ const page=document.body.dataset.page||'';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-window.EV_API_BASE = window.location.origin;
+window.EV_API_BASE = 'https://elders-veil-music-mobile.onrender.com';
 
 async function api(url,opts={}){
   // Android standalone mode uses the on-device IndexedDB music store.
